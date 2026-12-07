@@ -26,7 +26,7 @@ module ChargeBee
     end
 
     class NetworkTransactionDetail < Model
-      attr_accessor :network_transaction_id, :original_network_transaction_id
+      attr_accessor :network_transaction_id, :mastercard_transaction_link_id, :original_network_transaction_id
     end
 
   attr_accessor :id, :customer_id, :subscription_id, :gateway_account_id, :payment_source_id,

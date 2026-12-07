@@ -1,7 +1,7 @@
 module ChargeBee
   class Citation < Model
 
-  attr_accessor :id, :param_name, :author_name, :confidence_level, :created_at, :content
+  attr_accessor :id, :param_name, :content, :confidence_level, :author_name, :created_at
 
   # OPERATIONS
   #-----------

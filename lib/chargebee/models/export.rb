@@ -169,6 +169,24 @@ end
     Request.send('post', uri_path("exports","item_prices"), params, env, headers,nil, false, jsonKeys, options, "export", "itemPrices")
   end
 
+  def self.features(params={}, env=nil, headers={})
+    jsonKeys = { 
+    }
+    options = {
+        :isIdempotent => true
+      }
+    Request.send('post', uri_path("exports","features"), params, env, headers,nil, false, jsonKeys, options, "export", "features")
+  end
+
+  def self.entitlements(params={}, env=nil, headers={})
+    jsonKeys = { 
+    }
+    options = {
+        :isIdempotent => true
+      }
+    Request.send('post', uri_path("exports","entitlements"), params, env, headers,nil, false, jsonKeys, options, "export", "entitlements")
+  end
+
   def self.attached_items(params={}, env=nil, headers={})
     jsonKeys = { 
     }

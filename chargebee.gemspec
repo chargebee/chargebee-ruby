@@ -4,8 +4,8 @@ Gem::Specification.new do |s|
   s.rubygems_version = '1.3.5'
   s.required_ruby_version = '>= 1.9.3'
   s.name              = 'chargebee'
-  s.version           = '2.83.0'
-  s.date              = '2026-11-13'
+  s.version           = '2.84.0'
+  s.date              = '2026-12-07'
   s.summary     = "Ruby client for Chargebee API."
   s.description = "Subscription Billing - Simple. Secure. Affordable. More details at www.chargebee.com."
   s.metadata = {
@@ -48,6 +48,8 @@ Gem::Specification.new do |s|
     lib/chargebee/models/advance_invoice_schedule.rb
     lib/chargebee/models/alert.rb
     lib/chargebee/models/alert_status.rb
+    lib/chargebee/models/allowed_value.rb
+    lib/chargebee/models/applicability.rb
     lib/chargebee/models/applied_business_rule.rb
     lib/chargebee/models/applied_rule.rb
     lib/chargebee/models/apply_rule.rb
@@ -80,7 +82,11 @@ Gem::Specification.new do |s|
     lib/chargebee/models/cpq_quote_signature.rb
     lib/chargebee/models/credit_note.rb
     lib/chargebee/models/credit_note_estimate.rb
+    lib/chargebee/models/credit_rate.rb
+    lib/chargebee/models/credit_rate_override.rb
     lib/chargebee/models/credit_unit.rb
+    lib/chargebee/models/criteria_schema.rb
+    lib/chargebee/models/criteria_value_schema.rb
     lib/chargebee/models/csv_tax_rule.rb
     lib/chargebee/models/currency.rb
     lib/chargebee/models/custom_data.rb
@@ -123,6 +129,7 @@ Gem::Specification.new do |s|
     lib/chargebee/models/in_app_subscription.rb
     lib/chargebee/models/invoice.rb
     lib/chargebee/models/invoice_estimate.rb
+    lib/chargebee/models/invoice_retry_context.rb
     lib/chargebee/models/item.rb
     lib/chargebee/models/item_entitlement.rb
     lib/chargebee/models/item_family.rb
@@ -157,6 +164,8 @@ Gem::Specification.new do |s|
     lib/chargebee/models/personalized_offer.rb
     lib/chargebee/models/plan.rb
     lib/chargebee/models/portal_session.rb
+    lib/chargebee/models/preference.rb
+    lib/chargebee/models/preference_definition.rb
     lib/chargebee/models/preference_variant.rb
     lib/chargebee/models/price_ramp.rb
     lib/chargebee/models/price_variant.rb
@@ -180,6 +189,7 @@ Gem::Specification.new do |s|
     lib/chargebee/models/rule.rb
     lib/chargebee/models/site_migration_detail.rb
     lib/chargebee/models/subscription.rb
+    lib/chargebee/models/subscription_credit_rate.rb
     lib/chargebee/models/subscription_entitlement.rb
     lib/chargebee/models/subscription_entitlements_created_detail.rb
     lib/chargebee/models/subscription_entitlements_updated_detail.rb
@@ -195,6 +205,7 @@ Gem::Specification.new do |s|
     lib/chargebee/models/usage_event.rb
     lib/chargebee/models/usage_file.rb
     lib/chargebee/models/usage_summary.rb
+    lib/chargebee/models/value_schema.rb
     lib/chargebee/models/vaulted_payment_method.rb
     lib/chargebee/models/virtual_bank_account.rb
     lib/chargebee/models/webhook_endpoint.rb

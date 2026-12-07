@@ -9,6 +9,10 @@ module ChargeBee
       attr_accessor :item_type, :currencies, :item_family_ids, :item_price_periods
     end
 
+    class AccountingDetail < Model
+      attr_accessor :sku, :accounting_code, :accounting_category1, :accounting_category2, :accounting_category3, :accounting_category4
+    end
+
     class CouponConstraint < Model
       attr_accessor :entity_type, :type, :value
     end
@@ -17,8 +21,8 @@ module ChargeBee
   :discount_quantity, :currency_code, :duration_type, :duration_month, :valid_from, :valid_till,
   :max_redemptions, :status, :apply_discount_on, :apply_on, :plan_constraint, :addon_constraint,
   :created_at, :archived_at, :resource_version, :updated_at, :included_in_mrr, :period, :period_unit,
-  :plan_ids, :addon_ids, :item_constraints, :item_constraint_criteria, :redemptions, :invoice_notes,
-  :meta_data, :coupon_constraints, :deleted
+  :plan_ids, :addon_ids, :item_constraints, :item_constraint_criteria, :accounting_detail, :redemptions,
+  :invoice_notes, :meta_data, :coupon_constraints, :deleted
 
   # OPERATIONS
   #-----------

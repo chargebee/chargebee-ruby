@@ -293,7 +293,7 @@ module ChargeBee
 
     def coupon() 
         coupon = get(:coupon, Coupon,
-        {:item_constraints => Coupon::ItemConstraint, :item_constraint_criteria => Coupon::ItemConstraintCriteria, :coupon_constraints => Coupon::CouponConstraint});
+        {:item_constraints => Coupon::ItemConstraint, :item_constraint_criteria => Coupon::ItemConstraintCriteria, :accounting_detail => Coupon::AccountingDetail, :coupon_constraints => Coupon::CouponConstraint});
         return coupon;
     end
 
@@ -517,6 +517,24 @@ module ChargeBee
         return organization_detail;
     end
 
+    def preference() 
+        preference = get(:preference, Preference,
+        {:criteria => Preference::Criteria});
+        return preference;
+    end
+
+    def preference_definition() 
+        preference_definition = get(:preference_definition, PreferenceDefinition, {},
+        {:applicability => Applicability, :value_schema => ValueSchema, :criteria_schema => CriteriaSchema});
+        preference_definition.init_dependant(@response[:preference_definition], :value_schema,
+        {});
+        preference_definition.init_dependant_list(@response[:preference_definition], :applicability,
+        {});
+        preference_definition.init_dependant_list(@response[:preference_definition], :criteria_schema,
+        {});
+        return preference_definition;
+    end
+
     def currency() 
         currency = get(:currency, Currency);
         return currency;
@@ -603,6 +621,11 @@ module ChargeBee
     def retry_segment() 
         retry_segment = get(:retry_segment, RetrySegment);
         return retry_segment;
+    end
+
+    def invoice_retry_context() 
+        invoice_retry_context = get(:invoice_retry_context, InvoiceRetryContext);
+        return invoice_retry_context;
     end
 
     def meter() 
@@ -731,11 +754,6 @@ module ChargeBee
         return execution;
     end
 
-    def draft_estimate() 
-        draft_estimate = get(:draft_estimate, DraftEstimate);
-        return draft_estimate;
-    end
-
     def usage_summary() 
         usage_summary = get(:usage_summary, UsageSummary);
         return usage_summary;
@@ -797,6 +815,21 @@ module ChargeBee
     def email_attachment() 
         email_attachment = get(:email_attachment, EmailAttachment);
         return email_attachment;
+    end
+
+    def credit_rate() 
+        credit_rate = get(:credit_rate, CreditRate);
+        return credit_rate;
+    end
+
+    def credit_rate_override() 
+        credit_rate_override = get(:credit_rate_override, CreditRateOverride);
+        return credit_rate_override;
+    end
+
+    def subscription_credit_rate() 
+        subscription_credit_rate = get(:subscription_credit_rate, SubscriptionCreditRate);
+        return subscription_credit_rate;
     end
 
     def ledger_account_balance() 
