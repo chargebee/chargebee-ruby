@@ -10,12 +10,11 @@ module ChargeBee
     end
 
     class Execution < Model
-      attr_accessor :status, :created_at, :result, :error_detail, :revision_version
+      attr_accessor :status, :created_at, :result, :error_detail
     end
 
-  attr_accessor :id, :path_param, :request_uri, :operation_id, :status, :executed_at, :created_at,
-  :resource_version, :updated_at, :current_revision, :validations, :has_comments, :has_citations,
-  :executions
+  attr_accessor :id, :path_param, :request_uri, :reference_id, :type, :status, :executed_at, :created_at,
+  :updated_at, :current_revision, :validations, :executions, :has_comments, :has_citations
 
   # OPERATIONS
   #-----------
