@@ -49,11 +49,11 @@ module ChargeBee
       attr_accessor :id, :invoice_name, :description, :type, :percentage, :amount, :quantity, :currency_code, :duration_type, :period, :period_unit, :included_in_mrr, :apply_on, :item_price_id, :created_at, :apply_till, :applied_count, :coupon_id, :index
     end
 
-  attr_accessor :id, :currency_code, :plan_id, :plan_quantity, :plan_unit_price, :setup_fee, :billing_period,
-  :billing_period_unit, :start_date, :trial_end, :remaining_billing_cycles, :po_number, :auto_collection,
-  :plan_quantity_in_decimal, :plan_unit_price_in_decimal, :customer_id, :plan_amount, :plan_free_quantity,
-  :status, :trial_start, :trial_end_action, :current_term_start, :current_term_end, :next_billing_at,
-  :created_at, :started_at, :activated_at, :gift_id, :contract_term_billing_cycle_on_renewal,
+  attr_accessor :brand_id, :id, :currency_code, :plan_id, :plan_quantity, :plan_unit_price, :setup_fee,
+  :billing_period, :billing_period_unit, :start_date, :trial_end, :remaining_billing_cycles, :po_number,
+  :auto_collection, :plan_quantity_in_decimal, :plan_unit_price_in_decimal, :customer_id, :plan_amount,
+  :plan_free_quantity, :status, :trial_start, :trial_end_action, :current_term_start, :current_term_end,
+  :next_billing_at, :created_at, :started_at, :activated_at, :gift_id, :contract_term_billing_cycle_on_renewal,
   :override_relationship, :pause_date, :resume_date, :cancelled_at, :cancel_reason, :affiliate_token,
   :created_from_ip, :resource_version, :updated_at, :has_scheduled_advance_invoices, :has_scheduled_changes,
   :payment_source_id, :plan_free_quantity_in_decimal, :plan_amount_in_decimal, :cancel_schedule_created_at,
@@ -62,7 +62,7 @@ module ChargeBee
   :addons, :event_based_addons, :charged_event_based_addons, :coupon, :coupons, :shipping_address,
   :referral_info, :billing_override, :invoice_notes, :meta_data, :deleted, :changes_scheduled_at,
   :contract_term, :cancel_reason_code, :free_period, :free_period_unit, :create_pending_invoices,
-  :auto_close_invoices, :discounts, :business_entity_id, :decommissioned, :brand_id, :metadata
+  :auto_close_invoices, :discounts, :business_entity_id, :decommissioned, :metadata
     def metadata
     warn "[DEPRECATION] `metadata` is deprecated please use meta_data instead."
     @metadata

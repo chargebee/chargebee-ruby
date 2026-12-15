@@ -109,6 +109,7 @@ require File.dirname(__FILE__) + '/chargebee/models/ledger_entry'
 require File.dirname(__FILE__) + '/chargebee/models/ledger_operation'
 require File.dirname(__FILE__) + '/chargebee/models/metadata'
 require File.dirname(__FILE__) + '/chargebee/models/meter'
+require File.dirname(__FILE__) + '/chargebee/models/meter_configuration'
 require File.dirname(__FILE__) + '/chargebee/models/metered_feature'
 require File.dirname(__FILE__) + '/chargebee/models/non_subscription'
 require File.dirname(__FILE__) + '/chargebee/models/offer_event'
@@ -181,7 +182,7 @@ require File.dirname(__FILE__) + '/chargebee/models/webhook_endpoint'
 
 module ChargeBee
 
-  VERSION = '2.84.0'
+  VERSION = '2.85.0'
 
   @@default_env = nil
   @@verify_ca_certs = true
