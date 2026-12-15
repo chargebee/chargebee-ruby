@@ -93,8 +93,8 @@ module ChargeBee
       attr_accessor :timezone, :organization_address
     end
 
-  attr_accessor :id, :customer_id, :payment_owner, :subscription_id, :recurring, :status, :date,
-  :due_date, :net_term_days, :po_number, :vat_number, :price_type, :exchange_rate, :local_currency_exchange_rate,
+  attr_accessor :brand_id, :id, :customer_id, :payment_owner, :subscription_id, :recurring, :status,
+  :date, :due_date, :net_term_days, :po_number, :vat_number, :price_type, :exchange_rate, :local_currency_exchange_rate,
   :currency_code, :local_currency_code, :tax, :sub_total, :sub_total_in_local_currency, :total,
   :total_in_local_currency, :amount_due, :amount_adjusted, :amount_paid, :paid_at, :write_off_amount,
   :credits_applied, :dunning_status, :next_retry_at, :voided_at, :resource_version, :updated_at,
@@ -105,7 +105,7 @@ module ChargeBee
   :linked_payments, :reference_transactions, :dunning_attempts, :applied_credits, :adjustment_credit_notes,
   :issued_credit_notes, :linked_orders, :notes, :shipping_address, :billing_address, :statement_descriptor,
   :einvoice, :void_reason_code, :deleted, :tax_category, :vat_number_prefix, :channel, :business_entity_id,
-  :brand_id, :site_details_at_creation
+  :site_details_at_creation
 
   # OPERATIONS
   #-----------

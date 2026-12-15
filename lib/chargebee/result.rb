@@ -663,6 +663,11 @@ module ChargeBee
         return metered_feature;
     end
 
+    def meter_configuration() 
+        meter_configuration = get(:meter_configuration, MeterConfiguration);
+        return meter_configuration;
+    end
+
     def custom_data_schema() 
         custom_data_schema = get(:custom_data_schema, CustomDataSchema);
         return custom_data_schema;
@@ -818,17 +823,20 @@ module ChargeBee
     end
 
     def credit_rate() 
-        credit_rate = get(:credit_rate, CreditRate);
+        credit_rate = get(:credit_rate, CreditRate,
+        {:scheduled_credit_rate => CreditRate::ScheduledCreditRate});
         return credit_rate;
     end
 
     def credit_rate_override() 
-        credit_rate_override = get(:credit_rate_override, CreditRateOverride);
+        credit_rate_override = get(:credit_rate_override, CreditRateOverride,
+        {:scheduled_override => CreditRateOverride::ScheduledOverride});
         return credit_rate_override;
     end
 
     def subscription_credit_rate() 
-        subscription_credit_rate = get(:subscription_credit_rate, SubscriptionCreditRate);
+        subscription_credit_rate = get(:subscription_credit_rate, SubscriptionCreditRate,
+        {:scheduled_credit_rate => SubscriptionCreditRate::ScheduledCreditRate, :scheduled_override => SubscriptionCreditRate::ScheduledOverride});
         return subscription_credit_rate;
     end
 

@@ -3,7 +3,8 @@ module ChargeBee
 
   attr_accessor :id, :subscription_id, :unit_id, :unit_type, :type, :amount, :provisioned_start_balance,
   :provisioned_end_balance, :overdraft_start_balance, :overdraft_end_balance, :parent_ledger_operation_id,
-  :ledger_operation_timestamp, :auto_release_timestamp, :created_at, :modified_at, :metadata
+  :ledger_operation_timestamp, :auto_release_timestamp, :created_at, :modified_at, :metadata,
+  :sequence_number
 
   # OPERATIONS
   #-----------

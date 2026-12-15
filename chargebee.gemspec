@@ -4,8 +4,8 @@ Gem::Specification.new do |s|
   s.rubygems_version = '1.3.5'
   s.required_ruby_version = '>= 1.9.3'
   s.name              = 'chargebee'
-  s.version           = '2.84.0'
-  s.date              = '2026-12-07'
+  s.version           = '2.85.0'
+  s.date              = '2026-12-15'
   s.summary     = "Ruby client for Chargebee API."
   s.description = "Subscription Billing - Simple. Secure. Affordable. More details at www.chargebee.com."
   s.metadata = {
@@ -139,6 +139,7 @@ Gem::Specification.new do |s|
     lib/chargebee/models/ledger_operation.rb
     lib/chargebee/models/metadata.rb
     lib/chargebee/models/meter.rb
+    lib/chargebee/models/meter_configuration.rb
     lib/chargebee/models/metered_feature.rb
     lib/chargebee/models/model.rb
     lib/chargebee/models/non_subscription.rb
