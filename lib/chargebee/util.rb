@@ -6,7 +6,8 @@ module ChargeBee
       case value
         when Hash
           value.each do |k, v|
-            should_json_encode = json_keys[k] && json_keys[k] == level
+            json_level = json_keys[k] || json_keys[k.to_s.to_sym]
+            should_json_encode = json_level && json_level == level
             if should_json_encode
               key = "#{prefix || ''}#{prefix ? "[#{k}]" : k}#{idx ? "[#{idx}]" : ''}"
               serialized.merge!({ key.to_s => v.is_a?(String) ? v : v.to_json })
