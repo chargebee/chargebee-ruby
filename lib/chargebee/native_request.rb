@@ -1,5 +1,6 @@
 require 'json'
 require 'net/http'
+require 'openssl'
 require 'uri'
 require 'stringio'
 require 'zlib'
@@ -105,7 +106,7 @@ module ChargeBee
       http.read_timeout = env.read_timeout
       if ChargeBee.verify_ca_certs?
         http.verify_mode = OpenSSL::SSL::VERIFY_PEER
-        http.ca_file = ChargeBee.ca_cert_path
+        http.cert_store = ChargeBee.ca_cert_store
       else
         http.verify_mode = OpenSSL::SSL::VERIFY_NONE
       end

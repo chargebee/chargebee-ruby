@@ -187,6 +187,8 @@ module ChargeBee
   @@default_env = nil
   @@verify_ca_certs = true
   @@ca_cert_path = File.join(File.dirname(__FILE__), '/ssl/ca-certs.crt')
+  @@ca_cert_store = nil
+  @@ca_cert_store_mutex = Mutex.new
   @@user_agent = "Chargebee-Ruby-Client v#{self::VERSION}"
 
   def self.configure(options)
@@ -207,6 +209,31 @@ module ChargeBee
 
   def self.ca_cert_path
     @@ca_cert_path
+  end
+
+  # Sets the CA file that verifies the Chargebee server certificate.
+  # Set nil to use the default certificate store of OpenSSL.
+  def self.ca_cert_path=(path)
+    @@ca_cert_store_mutex.synchronize do
+      @@ca_cert_path = path
+      @@ca_cert_store = nil
+    end
+  end
+
+  # Returns one certificate store for the process. All connections share it.
+  # OpenSSL parses the CA file one time, not one time for each request.
+  def self.ca_cert_store
+    @@ca_cert_store_mutex.synchronize do
+      @@ca_cert_store ||= begin
+        store = OpenSSL::X509::Store.new
+        if @@ca_cert_path
+          store.add_file(@@ca_cert_path)
+        else
+          store.set_default_paths
+        end
+        store
+      end
+    end
   end
 
   def self.source(source)
