@@ -1,5 +1,6 @@
 require 'json'
 require 'net/http'
+require 'openssl'
 require 'uri'
 require 'stringio'
 require 'zlib'
@@ -17,7 +18,7 @@ module ChargeBee
       request = build_http_request(method, uri, headers, isJsonRequest)
       request.body = payload if payload
       request.basic_auth(api_key, nil)
-      http = configure_http_client(uri, env)
+      http = nil
 
       retry_config = env.retry_config || {}
       retry_enabled = retry_config[:enabled] == true
@@ -38,6 +39,9 @@ module ChargeBee
               request["chargebee-idempotency-key"] = SecureRandom.uuid
             end
           end
+          # Build the client in the retry block, so that a CA file failure
+          # uses the same retries and error type as a connection failure.
+          http ||= configure_http_client(uri, env)
           response = http.request(request)
 
           break unless retry_enabled && retry_on.include?(response.code.to_i) && attempts <= max_retries
@@ -105,7 +109,7 @@ module ChargeBee
       http.read_timeout = env.read_timeout
       if ChargeBee.verify_ca_certs?
         http.verify_mode = OpenSSL::SSL::VERIFY_PEER
-        http.ca_file = ChargeBee.ca_cert_path
+        http.cert_store = ChargeBee.ca_cert_store
       else
         http.verify_mode = OpenSSL::SSL::VERIFY_NONE
       end

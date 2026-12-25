@@ -4,8 +4,8 @@ Gem::Specification.new do |s|
   s.rubygems_version = '1.3.5'
   s.required_ruby_version = '>= 1.9.3'
   s.name              = 'chargebee'
-  s.version           = '2.85.0'
-  s.date              = '2026-12-15'
+  s.version           = '2.86.0'
+  s.date              = '2026-12-25'
   s.summary     = "Ruby client for Chargebee API."
   s.description = "Subscription Billing - Simple. Secure. Affordable. More details at www.chargebee.com."
   s.metadata = {
@@ -223,6 +223,7 @@ Gem::Specification.new do |s|
     lib/chargebee/telemetry_executor.rb
     lib/chargebee/util.rb
     lib/ssl/ca-certs.crt
+    spec/chargebee/ca_cert_store_spec.rb
     spec/chargebee/list_result_spec.rb
     spec/chargebee/native_request_spec.rb
     spec/chargebee/request_telemetry_spec.rb

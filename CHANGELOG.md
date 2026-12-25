@@ -1,3 +1,12 @@
+### v2.86.0 (2026-12-25)
+* * *
+### Bug Fixes:
+- Fixed memory growth in processes that make many API calls ([#143](https://github.com/chargebee/chargebee-ruby/issues/143)). The gem loaded the bundled CA file (`lib/ssl/ca-certs.crt`) for each request. The gem now loads the file one time for each process and shares one certificate store between connections. Certificate verification does not change.
+
+### New Features:
+- `ChargeBee.ca_cert_path=` has been added. Use it to set a different CA file. Set `nil` to use the default certificate store of OpenSSL.
+
+
 ### v2.85.0 (2026-12-15)
 * * *
 ### New Resources:
