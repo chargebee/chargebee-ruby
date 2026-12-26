@@ -40,6 +40,21 @@ describe "chargebee" do
       expect(ChargeBee::Util.serialize(before, nil, nil, json_keys)).to eq(after)
   end
 
+  it "serialize should json encode json params given with string keys" do
+    json_keys = { :meta_data => 0, :additional_information => 1 }
+    before = {
+      "first_name" => "John",
+      "meta_data" => { "tier" => "gold" },
+      "payment_intent" => { "additional_information" => { "source" => "app" } }
+    }
+    after = {
+      "first_name" => "John",
+      "meta_data" => "{\"tier\":\"gold\"}",
+      "payment_intent[additional_information]" => "{\"source\":\"app\"}"
+    }
+    expect(ChargeBee::Util.serialize(before, nil, nil, json_keys)).to eq(after)
+  end
+
   it "symbolize_keys should convert keys to symbols" do
     before = {
       'id' => 'sub_KyVq4P__dev__NTWxbJx1',
